@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function Hero() {
   const facts: [string, string][] = [
-    ["32", "Residents in the first phase"], 
+    ["44", "Residents in the first phase"], 
     ["G+13", "planned building, G+6"], 
     ["Jan 27", "target for residential wing"]];
   return (
