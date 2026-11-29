@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import Link from "next/link";
 import Footer from "@/components/Footer";
 import { FileText } from "lucide-react";
 
@@ -17,9 +18,9 @@ export default function NoticesPage() {
   return (
     <>
       <Header />
-      <main className="flex-1 bg-ivory text-ink">
+      <main className="flex-1 bg-ivory text-ink min-h-screen">
         <section className="mx-auto max-w-7xl px-5 py-20">
-          <h1 className="font-serif text-4xl text-forest sm:text-5xl mt-10">Notices</h1>
+          <h1 className="font-serif text-4xl text-forest sm:text-5xl mt-10 font-medium">Notices</h1>
           <p className="mt-4 max-w-2xl text-dim">
             Official notices and announcements published by DISHARI Trust.
           </p>
@@ -37,14 +38,14 @@ export default function NoticesPage() {
                 <div className="p-6">
                   <h3 className="font-serif text-xl text-forest">{notice.title}</h3>
                   <p className="mt-1 text-sm text-dim">Uploaded: {notice.date}</p>
-                  <a
+                  <Link
                     href={`/assets/notices/${notice.file}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-4 inline-block text-sm font-medium text-dish hover:underline"
                   >
                     View Details →
-                  </a>
+                  </Link>
                 </div>
               </div>
             ))}

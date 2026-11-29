@@ -28,7 +28,7 @@ export default function AdministrativeBody() {
       <div className="mx-auto max-w-6xl px-5">
         <div className="text-center">
           <p className="text-sm font-medium uppercase tracking-widest text-champ">Leadership</p>
-          <h2 className="mt-3 font-serif text-4xl text-ivory sm:text-5xl">Administrative Body</h2>
+          <h2 className="mt-3 font-serif text-4xl text-ivory sm:text-5xl font-medium">Administrative Body</h2>
         </div>
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 ">
           {MEMBERS.map((m, i) => (
@@ -44,7 +44,7 @@ export default function AdministrativeBody() {
                 />
               </div>
               <div className="px-5 pt-2 pb-2 font-serif  text-center bg-[#0B5A2A] h-full">
-                <h3 className="mt-2 text-lg text-[#F3DC8A]">{m.name}</h3>
+                <h3 className="mt-2 text-lg font-bold text-[#F3DC8A]">{m.name}</h3>
                 <p className="mb-[5px] text-sm font-medium text-[#F3DC8A]">{m.role}</p>
               </div>
             </article>

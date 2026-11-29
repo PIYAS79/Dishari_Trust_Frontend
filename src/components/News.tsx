@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 const NEWS = [
   {
@@ -69,7 +70,7 @@ export default function News() {
       <div className="mx-auto max-w-7xl px-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="font-serif text-3xl text-forest sm:text-4xl">News &amp; Updates</h2>
+            <h2 className="font-serif text-3xl text-forest sm:text-5xl font-medium">News &amp; Updates</h2>
             <p className="mt-2 max-w-xl text-dim">
               Stories, milestones and voices from the DISHARI community and beyond.
             </p>
@@ -109,9 +110,9 @@ export default function News() {
                     <time className="text-sm font-medium text-dish">{n.date}</time>
                     <h3 className="mt-2 font-serif text-xl text-forest">{n.title}</h3>
                     <p className="mt-2 text-sm text-dim">{n.text}</p>
-                    <a href="#" className="mt-4 inline-block text-sm font-medium text-dish hover:underline">
+                    <Link href="#" className="mt-4 inline-block text-sm font-medium text-dish hover:underline">
                       Read more →
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </article>

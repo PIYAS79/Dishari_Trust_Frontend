@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export default function Hero() {
   const facts: [string, string][] = [
     ["44", "Residents in the first phase"], 
@@ -21,7 +23,7 @@ export default function Hero() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(to right, rgba(6,54,26,0.88) 0%, rgba(6,54,26,0.62) 35%, rgba(6,54,26,0.22) 60%, rgba(6,54,26,0.05) 78%, rgba(6,54,26,0) 100%)",
+            "linear-gradient(to right, rgba(6,54,26,0.95) 0%, rgba(6,54,26,0.82) 30%, rgba(6,54,26,0.6) 50%, rgba(6,54,26,0.32) 62%, rgba(6,54,26,0.12) 70%, rgba(6,54,26,0) 75%)",
         }}
         aria-hidden="true"
       />
@@ -31,13 +33,13 @@ export default function Hero() {
           <h1 className="mt-6 font-serif text-4xl leading-tight sm:text-5xl drop-shadow-md">Every journey needs a guiding light.</h1>
           <p className="mt-5 text-lg text-mist drop-shadow-md">A place of care, dignity, rehabilitation and belonging for adults with special needs from Bangladesh Army families.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#care" className="rounded bg-gold px-6 py-3 font-medium text-forest hover:bg-champ">Explore our care</a>
-            <a href="#admission" className="rounded border border-champ px-6 py-3 text-champ hover:bg-white/10">Residential admission</a>
+            <Link href="#care" className="rounded bg-gold px-6 py-3 font-medium text-forest hover:bg-champ">Explore our care</Link>
+            <Link href="#admission" className="rounded border border-champ px-6 py-3 text-champ hover:bg-white/10">Residential admission</Link>
           </div>
           <dl className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-white/20 pt-5">
             {facts.map(([n, l]) => (
               <div key={n}>
-                <dt className="font-serif text-2xl text-champ sm:text-5xl">{n}</dt>
+                <dt className="font-serif text-2xl text-champ sm:text-5xl font-medium">{n}</dt>
                 <dd className="text-sm text-mist/80">{l}</dd>
               </div>
             ))}

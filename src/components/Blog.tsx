@@ -1,3 +1,4 @@
+import Link from "next/link";
 const POSTS = [
   {
     img: "/assets/blog/post-1.jpg",
@@ -45,9 +46,9 @@ export default function Blog() {
               Insights, stories and guidance on care, dignity and belonging for special adults.
             </p>
           </div>
-          <a href="#" className="text-sm font-medium text-dish hover:underline">
+          <Link href="#" className="text-sm font-medium text-dish hover:underline">
             View all posts →
-          </a>
+          </Link>
         </div>
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {POSTS.map((p) => (
@@ -71,9 +72,9 @@ export default function Blog() {
                   {p.date} · {p.author}
                 </p>
                 <p className="mt-3 text-sm text-dim">{p.text}</p>
-                <a href="#" className="mt-4 inline-block text-sm font-medium text-dish hover:underline">
+                <Link href="#" className="mt-4 inline-block text-sm font-medium text-dish hover:underline">
                   Read more →
-                </a>
+                </Link>
               </div>
             </article>
           ))}

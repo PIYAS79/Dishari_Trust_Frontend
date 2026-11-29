@@ -76,38 +76,53 @@ const CATEGORIES: Category[] = [
   },
 ];
 
+// Flattened list of all images across categories, in order.
+const FLAT: { categoryIndex: number; imageIndex: number }[] = CATEGORIES.flatMap(
+  (category, ci) => category.images.map((_, ii) => ({ categoryIndex: ci, imageIndex: ii }))
+);
+
 export default function Gallery() {
-  const [activeCategory, setActiveCategory] = useState<Category | null>(null);
-  const [index, setIndex] = useState(0);
+  const [pos, setPos] = useState<number | null>(null);
+
+  const active = pos !== null ? FLAT[pos] : null;
+  const activeCategory = active ? CATEGORIES[active.categoryIndex] : null;
+  const activeImage = active && activeCategory ? activeCategory.images[active.imageIndex] : null;
 
   useEffect(() => {
-    if (!activeCategory) return;
+    if (pos === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveCategory(null);
+      if (e.key === "Escape") setPos(null);
       if (e.key === "ArrowRight")
-        setIndex((i) => (i + 1) % activeCategory.images.length);
+        setPos((p) => (p === null ? p : (p + 1) % FLAT.length));
       if (e.key === "ArrowLeft")
-        setIndex((i) => (i - 1 + activeCategory.images.length) % activeCategory.images.length);
+        setPos((p) => (p === null ? p : (p - 1 + FLAT.length) % FLAT.length));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [activeCategory]);
+  }, [pos]);
 
-  const open = (category: Category) => {
-    setActiveCategory(category);
-    setIndex(0);
+  const open = (categoryIndex: number) => {
+    const p = FLAT.findIndex((f) => f.categoryIndex === categoryIndex && f.imageIndex === 0);
+    setPos(p >= 0 ? p : 0);
   };
 
-  const close = () => setActiveCategory(null);
+  const close = () => setPos(null);
 
-  const next = () => {
-    if (!activeCategory) return;
-    setIndex((i) => (i + 1) % activeCategory.images.length);
+  const next = () => setPos((p) => (p === null ? p : (p + 1) % FLAT.length));
+  const prev = () => setPos((p) => (p === null ? p : (p - 1 + FLAT.length) % FLAT.length));
+
+  const jumpToCategory = (categoryIndex: number) => {
+    const p = FLAT.findIndex((f) => f.categoryIndex === categoryIndex && f.imageIndex === 0);
+    if (p >= 0) setPos(p);
   };
 
-  const prev = () => {
-    if (!activeCategory) return;
-    setIndex((i) => (i - 1 + activeCategory.images.length) % activeCategory.images.length);
+  const goToImage = (imageIndex: number) => {
+    if (!active) return;
+    const ci = active.categoryIndex;
+    const p = FLAT.findIndex(
+      (f) => f.categoryIndex === ci && f.imageIndex === imageIndex
+    );
+    if (p >= 0) setPos(p);
   };
 
   return (
@@ -116,17 +131,14 @@ export default function Gallery() {
         <div className="text-center">
           <p className="text-sm font-medium uppercase tracking-widest text-dish">Gallery</p>
           <h2 className="mt-3 font-serif text-4xl text-forest sm:text-5xl">Moments from DISHARI</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-dim">
-            A glimpse into daily life, care and community across the Trust.
-          </p>
         </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CATEGORIES.map((category) => (
+        <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          {CATEGORIES.map((category, ci) => (
             <button
               key={category.name}
               type="button"
-              onClick={() => open(category)}
-              className="group relative overflow-hidden rounded-3xl text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+              onClick={() => open(ci)}
+              className="group relative overflow-hidden cursor-pointer rounded-3xl text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
             >
               <img
                 src={category.cover}
@@ -143,7 +155,7 @@ export default function Gallery() {
         </div>
       </div>
 
-      {activeCategory && (
+      {activeCategory && activeImage && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           role="dialog"
@@ -151,18 +163,37 @@ export default function Gallery() {
           aria-label={activeCategory.name}
         >
           <div className="relative w-full max-w-5xl">
-            <button
-              type="button"
-              onClick={close}
-              className="absolute -top-12 right-0 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white hover:bg-white/20"
-            >
-              Close ✕
-            </button>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-2">
+                {CATEGORIES.map((category, ci) => (
+                  <button
+                    key={category.name}
+                    type="button"
+                    onClick={() => jumpToCategory(ci)}
+                    className={
+                      "rounded-full px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer " +
+                      (activeCategory !== null && CATEGORIES.indexOf(activeCategory) === ci
+                        ? "bg-gold text-forest"
+                        : "bg-white/10 text-white hover:bg-white/20")
+                    }
+                  >
+                    {category.name}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={close}
+                className="rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white hover:bg-white/20 cursor-pointer"
+              >
+                Close ✕
+              </button>
+            </div>
 
             <div className="relative overflow-hidden rounded-2xl bg-black">
               <img
-                src={activeCategory.images[index].src}
-                alt={activeCategory.images[index].alt}
+                src={activeImage.src}
+                alt={activeImage.alt}
                 className="max-h-[75vh] w-full object-contain"
               />
 
@@ -170,7 +201,7 @@ export default function Gallery() {
                 type="button"
                 onClick={prev}
                 aria-label="Previous image"
-                className="absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-white/20 px-3 py-2 text-white hover:bg-white/30"
+                className="absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-white/20 px-3 py-2 text-white hover:bg-white/30 cursor-pointer"
               >
                 ‹
               </button>
@@ -178,7 +209,7 @@ export default function Gallery() {
                 type="button"
                 onClick={next}
                 aria-label="Next image"
-                className="absolute right-0 top-1/2 -translate-y-1/2 rounded-full bg-white/20 px-3 py-2 text-white hover:bg-white/30"
+                className="absolute right-0 top-1/2 -translate-y-1/2 rounded-full bg-white/20 px-3 py-2 text-white hover:bg-white/30 cursor-pointer"
               >
                 ›
               </button>
@@ -189,17 +220,16 @@ export default function Gallery() {
                 <button
                   key={image.src}
                   type="button"
-                  onClick={() => setIndex(i)}
+                  onClick={() => goToImage(i)}
                   aria-label={`Go to image ${i + 1}`}
                   className={
                     "h-2.5 w-2.5 rounded-full transition-colors " +
-                    (i === index ? "bg-white" : "bg-white/40 hover:bg-white/70")
+                    (active !== null && i === active.imageIndex ? "bg-white" : "bg-white/40 hover:bg-white/70")
                   }
                 />
               ))}
             </div>
 
-            <p className="mt-3 text-center text-sm text-white/80">{activeCategory.name}</p>
           </div>
         </div>
       )}

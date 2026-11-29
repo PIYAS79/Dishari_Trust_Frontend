@@ -6,7 +6,6 @@ import Identity from "@/components/Identity";
 import Philosophy from "@/components/Philosophy";
 import AdministrativeBody from "@/components/Administrative_Body";
 import Services from "@/components/Services";
-import Facilities from "@/components/Facilities";
 // import OurServices from "@/components/OurServices";
 import Building from "@/components/Building";
 // import Journey from "@/components/Journey";
@@ -16,7 +15,6 @@ import News from "@/components/News";
 import Gallery from "@/components/Gallery";
 import Sponsors from "@/components/Sponsors";
 // import Blog from "@/components/Blog";
-import GuardianFeedback from "@/components/GuardianFeedback";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -31,7 +29,6 @@ export default function Home() {
         {/* <Philosophy /> */}
         <AdministrativeBody />
         <Services />
-        <Facilities />
         {/* <OurServices /> */}
         <Building />
         {/* <Journey /> */}
@@ -40,7 +37,6 @@ export default function Home() {
         <News />
         <Gallery />
         {/* <Blog /> */}
-        <GuardianFeedback />
         <Sponsors />
       </main>
       <Footer />

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 
 type QuickLink = {
   href: string;
@@ -10,7 +11,7 @@ type QuickLink = {
 
 const LINKS: QuickLink[] = [
   {
-    href: "#updates",
+    href: "/notices",
     icon: (
       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M18 8 A6 6 0 0 0 6 8 C6 15 3 17 3 17 H21 S18 15 18 8" />
@@ -22,7 +23,7 @@ const LINKS: QuickLink[] = [
     linkLabel: "সকল নোটিশ দেখুন",
   },
   {
-    href: "#care",
+    href: "/news",
     icon: (
       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -35,8 +36,7 @@ const LINKS: QuickLink[] = [
     linkLabel: "সকল প্রোগ্রাম দেখুন",
   },
   {
-    href: "#admission",
-    icon: (
+    href: "/admission/documents",    icon: (
       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect x="8" y="2" width="8" height="4" rx="1" />
         <path d="M16 4 H18 A2 2 0 0 1 20 6 V20 A2 2 0 0 1 18 22 H6 A2 2 0 0 1 4 20 V6 A2 2 0 0 1 6 4 H8" />
@@ -66,7 +66,7 @@ export default function QuickLinks() {
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {LINKS.map((link) => (
             <li key={link.href}>
-              <a
+              <Link
                 href={link.href}
                 className="group flex h-full flex-col rounded-2xl border border-forest/10 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold/40 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
@@ -82,7 +82,7 @@ export default function QuickLinks() {
                     <path d="M13 6 L19 12 L13 18" />
                   </svg>
                 </span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

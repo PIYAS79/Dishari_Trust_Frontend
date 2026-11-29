@@ -21,17 +21,17 @@ export default function RulesRegulationPage() {
   return (
     <>
       <Header />
-      <main className="flex-1 bg-ivory text-ink">
+      <main className="flex-1 bg-ivory text-ink min-h-screen">
         <section className="mx-auto max-w-7xl px-5 py-20">
-          <div className="text-center">
-            <h1 className="font-serif text-4xl text-forest sm:text-5xl mt-10">Rules & Regulation</h1>
+          <div>
+            <h1 className="font-serif text-4xl text-forest sm:text-5xl mt-10 font-medium">Rules & Regulation</h1>
           <p className="mt-3 text-dim">
             The following guidelines help ensure a safe, respectful and supportive environment for all members of DISHARI Trust.
           </p>
           </div>
-          <ol className="mt-10 space-y-4">
+          <ol className="mt-12 space-y-4">
             {rules.map((rule, index) => (
-              <li key={index} className="flex gap-4 rounded-xl border border-gold/20 bg-white px-5 py-4 shadow-sm">
+              <li key={index} className="flex gap-4">
                 <span className="font-mono tabular-nums font-semibold text-gold">{index + 1}.</span>
                 <span className="text-dim">{rule}</span>
               </li>

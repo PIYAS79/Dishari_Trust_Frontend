@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import Link from "next/link";
 import Footer from "@/components/Footer";
 import { FileText } from "lucide-react";
 
@@ -17,15 +18,15 @@ export default function AdmissionDocumentsPage() {
   return (
     <>
       <Header />
-      <main className="flex-1 bg-ivory text-ink">
+      <main className="flex-1 bg-ivory text-ink min-h-screen">
         <section className="mx-auto max-w-7xl px-5 py-20">
-          <h1 className="font-serif text-4xl text-forest sm:text-5xl mt-10">Admission Documents</h1>
+          <h1 className="font-serif text-4xl text-forest sm:text-5xl mt-10 font-medium">Admission Documents</h1>
           <p className="mt-6 max-w-3xl text-dim">
             The following documents are published by the organization. Click to view or download.
           </p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {documents.map((doc) => (
-              <a
+              <Link
                 key={doc.name}
                 href={`/assets/admission/documents/${doc.file}`}
                 target="_blank"
@@ -37,7 +38,7 @@ export default function AdmissionDocumentsPage() {
                   <div className="font-serif text-lg text-forest">{doc.name}</div>
                   <div className="text-xs text-dim">PDF document · Click to view</div>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </section>

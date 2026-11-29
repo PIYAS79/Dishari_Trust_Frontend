@@ -11,11 +11,11 @@ const LOGOS = [
 export default function Sponsors() {
   const items = [...LOGOS, ...LOGOS];
   return (
-    <section className="bg-ivory py-20">
+    <section className="bg-mist py-20">
       <div className="mx-auto max-w-7xl px-5">
         <div className="text-center">
           <p className="text-sm font-medium uppercase tracking-widest text-dish">Partners</p>
-          <h2 className="mt-3 font-serif text-4xl text-forest sm:text-5xl">Our Sponsors</h2>
+          <h2 className="mt-3 font-serif text-4xl text-forest sm:text-5xl font-medium">Our Sponsors</h2>
           <p className="mx-auto mt-4 max-w-2xl text-dim">
             We are grateful to the organisations that support DISHARI Trust&apos;s mission of care and dignity.
           </p>

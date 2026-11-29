@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import Link from "next/link";
 import Footer from "@/components/Footer";
 
 export const metadata = {
@@ -17,9 +18,9 @@ export default function DownloadFormPage() {
   return (
     <>
       <Header />
-      <main className="flex-1 bg-ivory text-ink">
-        <section className="mx-auto max-w-5xl px-5 py-20">
-          <h1 className="font-serif text-4xl text-forest sm:text-5xl mt-10">Download Form</h1>
+      <main className="flex-1 bg-ivory text-ink min-h-screen">
+        <section className="mx-auto max-w-7xl px-5 py-20">
+          <h1 className="font-serif text-4xl text-forest sm:text-5xl mt-10 font-medium">Download Form</h1>
           <p className="mt-6 text-dim">
             Admission forms vary by program. Select the relevant form to download.
           </p>
@@ -37,13 +38,13 @@ export default function DownloadFormPage() {
                   <tr key={index} className="border-t border-gold/10">
                     <td className="px-6 py-4 font-serif text-lg text-forest">{form.title}</td>
                     <td className="px-6 py-4 text-right">
-                      <a
+                      <Link
                         href={`/assets/admission/documents/${form.file}`}
                         download
                         className="inline-block rounded bg-dish px-4 py-2 text-sm font-medium text-ivory transition-colors hover:bg-forest"
                       >
                         Download
-                      </a>
+                      </Link>
                     </td>
                   </tr>
                 ))}

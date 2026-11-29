@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import Link from "next/link";
 import Footer from "@/components/Footer";
 
 export const metadata = {
@@ -45,7 +46,7 @@ export default function NewsPage() {
       <Header />
       <main className="flex-1 bg-ivory text-ink">
         <section className="mx-auto max-w-7xl px-5 py-20">
-          <h1 className="font-serif text-4xl text-forest sm:text-5xl mt-10">News</h1>
+          <h1 className="font-serif text-4xl text-forest sm:text-5xl mt-10 font-medium">News</h1>
           <p className="mt-4 max-w-2xl text-dim">
             Stories, milestones and voices from the DISHARI community and beyond.
           </p>
@@ -57,9 +58,9 @@ export default function NewsPage() {
                   <time className="text-sm font-medium text-dish">{n.date}</time>
                   <h3 className="mt-2 font-serif text-xl text-forest">{n.title}</h3>
                   <p className="mt-2 text-sm text-dim">{n.text}</p>
-                  <a href="#" className="mt-4 inline-block text-sm font-medium text-dish hover:underline">
+                  <Link href="#" className="mt-4 inline-block text-sm font-medium text-dish hover:underline">
                     Read more →
-                  </a>
+                  </Link>
                 </div>
               </article>
             ))}

@@ -50,8 +50,8 @@ export default function AboutPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-forest/85 via-forest/60 to-transparent" />
           <div className="relative mx-auto flex h-full max-w-7xl items-center px-5">
             <div className="max-w-2xl text-ivory">
-              <p className="text-sm uppercase tracking-widest text-champ">About DISHARI Trust</p>
-              <h1 className="mt-4 font-serif text-4xl sm:text-5xl">A Place Where Every Life Matters</h1>
+              <p className="text-sm uppercase tracking-widest text-white">About DISHARI Trust</p>
+              <h1 className="mt-4 font-serif text-4xl sm:text-5xl font-medium text-champ">A Place Where Every Life Matters</h1>
             </div>
           </div>
         </section>

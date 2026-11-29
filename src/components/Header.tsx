@@ -42,7 +42,7 @@ function isActiveNav(title: string, pathname: string): boolean {
   if (title === "Home") return pathname === "/";
   if (title === "About") return pathname.startsWith("/about");
   if (title === "Services") return pathname === "/services";
-  if (title === "Admission") return pathname.startsWith("/admission");
+  if (title === "Contact") return pathname === "/contact" || pathname.startsWith("/contact");  if (title === "Admission") return pathname.startsWith("/admission");
   if (title === "News & Notices")
     return (
       pathname === "/news" ||
@@ -57,6 +57,7 @@ export default function Header() {
   const pathname = usePathname();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const [hideNav, setHideNav] = useState(false);
   useEffect(() => {
     if (pathname !== "/") {
       setSolid(true);
@@ -68,17 +69,29 @@ export default function Header() {
     return () => window.removeEventListener("scroll", f);
   }, [pathname]);
 
+  useEffect(() => {
+    const target = document.getElementById("facilities");
+    if (!target) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setHideNav(entry.isIntersecting && entry.intersectionRatio >= 0.35);
+      },
+      { threshold: [0, 0.35, 0.6, 1] }
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [pathname]);
   return (
     <header
       className={
-        "fixed inset-x-0 top-0 z-30 text-mist transition-colors duration-300 " +
+        "fixed inset-x-0 top-0 z-30 text-mist transition-all duration-300 " +
+        (hideNav ? "-translate-y-full opacity-0 pointer-events-none " : "translate-y-0 opacity-100 ") +
         (solid || open ? "bg-forest" : "bg-transparent")
-      }
-    >
+      }    >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5">
         <Link href="#top" className="flex items-center gap-3 font-serif text-2xl text-champ">
           <img src={LOGO} alt="" width={72} height={72} className="h-16 w-16 rounded-full bg-white p-1 object-contain" />
-          DISHARI Trust
+          <span className="font-medium">দিশারী Trust</span>
         </Link>
         <button
           className="rounded border border-champ px-4 py-2 text-base text-champ lg:hidden"
@@ -129,7 +142,7 @@ export default function Header() {
             </div>
           ))}
           <Link href="#support" className="rounded bg-gold px-4 py-2 font-medium text-forest hover:bg-champ">
-            Support DISHARI
+            Support দিশারী
           </Link>
         </nav>
       </div>

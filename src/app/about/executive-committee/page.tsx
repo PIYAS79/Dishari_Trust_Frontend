@@ -11,9 +11,9 @@ export default function ExecutiveCommitteePage() {
   return (
     <>
       <Header />
-      <main className="flex-1 bg-ivory text-ink">
+      <main className="flex-1 bg-ivory text-ink min-h-screen">
         <section className="mx-auto max-w-7xl px-5 py-20">
-          <h1 className="font-serif text-4xl text-forest sm:text-5xl mt-10">Executive Committee</h1>
+          <h1 className="font-serif text-4xl text-forest sm:text-5xl mt-10 font-medium">Executive Committee</h1>
           <div className="mt-10 overflow-hidden rounded-2xl border border-gold/20 bg-white shadow-sm">
            <table className="w-full border-collapse">
   <thead>
