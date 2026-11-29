@@ -28,11 +28,11 @@ export default function Admission() {
           </div>
 
           {/* Right: process image */}
-          <div className="flex justify-center">
+          <div className="flex justify-center my-10">
             <img
               src="/assets/admission/process.png"
               alt="Admission process workflow"
-              className="h-auto w-full max-w-3xl rounded-xl"
+              className="h-auto w-full max-w-3xl"
             />
           </div>
         </div>

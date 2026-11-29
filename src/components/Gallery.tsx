@@ -148,7 +148,7 @@ export default function Gallery() {
                 className="h-72 w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 flex items-end bg-black/50 p-6 transition-opacity duration-300 group-hover:opacity-0">
-                <span className="text-xl font-bold text-white drop-shadow-md">{category.name}</span>
+                <span className="text-xl font-medium text-white drop-shadow-md">{category.name}</span>
               </div>
             </button>
           ))}

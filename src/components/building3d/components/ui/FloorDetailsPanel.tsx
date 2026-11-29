@@ -24,7 +24,7 @@ export function FloorDetailsPanel({
       {/* Floor Header */}
       <div className="pb-3 border-b border-[#dfb248]/20">
         <div className="flex items-center gap-2 text-xs text-[#c7d6cc]">
-          <span className="font-mono tabular-nums text-[#e5b84b] font-semibold">
+          <span className="font-mono tabular-nums text-[#e5b84b] font-medium">
             Level {floor.shortLabel}
           </span>
           <span aria-hidden="true">·</span>
@@ -33,7 +33,7 @@ export function FloorDetailsPanel({
           <span className="font-mono tabular-nums">{floor.targetPhase}</span>
         </div>
 
-        <h3 className="font-serif text-xl font-semibold text-[#f7f2e7] mt-1">
+        <h3 className="font-serif text-xl font-medium text-[#f7f2e7] mt-1">
           {floor.name}
         </h3>
         <p className="text-xs text-[#bfd0c5] mt-0.5">{floor.subtitle}</p>
@@ -61,7 +61,7 @@ export function FloorDetailsPanel({
       {/* Missing Floor Warning / Summary */}
       {isPlaceholder && floor.missingNotes && (
         <div className="mt-3 p-3 rounded-lg bg-[#1c3d29] border border-[#e5b84b]/45 text-xs text-[#e9e3d3] space-y-1.5">
-          <div className="font-semibold text-[#f3c655]">
+          <div className="font-medium text-[#f3c655]">
             Missing Interior Plan Notice
           </div>
           {floor.missingNotes.map((note, idx) => (
@@ -72,7 +72,7 @@ export function FloorDetailsPanel({
           <button
             type="button"
             onClick={onOpenReferenceAudit}
-            className="mt-1 text-xs font-semibold text-[#e5b84b] hover:underline cursor-pointer"
+            className="mt-1 text-xs font-medium text-[#e5b84b] hover:underline cursor-pointer"
           >
             View full missing-assets log
           </button>
@@ -81,7 +81,7 @@ export function FloorDetailsPanel({
 
       {/* Program Highlights */}
       <div className="mt-3 pb-3 border-b border-[#dfb248]/15">
-        <div className="text-xs font-semibold text-[#d9e3dc] mb-1.5">
+        <div className="text-xs font-medium text-[#d9e3dc] mb-1.5">
           Planned Program
         </div>
         <ul className="space-y-1 text-xs text-[#bdd0c4]">
@@ -97,7 +97,7 @@ export function FloorDetailsPanel({
       {/* Room & Zone Directory */}
       <div className="mt-3 flex-1 min-h-0 flex flex-col">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-semibold text-[#d9e3dc]">
+          <span className="text-xs font-medium text-[#d9e3dc]">
             {isPlaceholder ? 'Confirmed Structural Cores' : 'Room & Zone Directory'}
           </span>
           <span className="text-[11px] font-mono tabular-nums text-[#9db4a6]">
@@ -122,7 +122,7 @@ export function FloorDetailsPanel({
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-mono tabular-nums text-xs font-bold text-[#e5b84b] shrink-0">
+                    <span className="font-mono tabular-nums text-xs font-medium text-[#e5b84b] shrink-0">
                       {room.number}
                     </span>
                     <span className="text-xs font-medium truncate">

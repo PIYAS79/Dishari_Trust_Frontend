@@ -60,107 +60,76 @@ export default function ContactPage() {
         </section>
 
 
-        {/* Location & Map */}
-        <section className="relative h-[480px] overflow-hidden">
-          <iframe
-            title="DISHARI Trust location"
-            src="https://www.google.com/maps?q=Dhaka,Bangladesh&output=embed"
-            className="absolute inset-0 h-full w-full border-0"
-            loading="lazy"
-          />
-
-          {/* Smooth left-to-right blur */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              backdropFilter: "blur(80px)",
-              WebkitBackdropFilter: "blur(8px)",
-              maskImage:
-                "linear-gradient(to right, black 0%, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.5) 45%, rgba(0,0,0,0.15) 70%, transparent 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to right, black 0%, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.5) 45%, rgba(0,0,0,0.15) 70%, transparent 100%)",
-            }}
-          />
-
-          {/* Soft green tint */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                "linear-gradient(to right, rgba(6,54,26,0.95) 0%, rgba(6,54,26,0.75) 25%, rgba(6,54,26,0.55) 40%, rgba(6,54,26,0.02) 75%, transparent 100%)",
-            }}
-          />
-
-          {/* Content */}
-          <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-5">
-            <div className="max-w-md text-ivory">
-              <p className="text-sm uppercase tracking-[0.3em] text-ivory">
-                Find Us
-              </p>
-
-              <h2 className="mt-4 font-serif text-3xl font-medium text-champ sm:text-5xl">
-                Location
-              </h2>
-
-              <p className="mt-6 text-mist/90">
-                Visit our campus to experience the care, environment, and community
-                that define DISHARI Trust.
-              </p>
-            </div>
-          </div>
-        </section>
-
-
-        {/* Contact Form */}
-        <section className="bg-ivory py-24">
-          <div className="mx-auto max-w-2xl px-5">
-            <div className="text-center">
-              <p className="text-sm uppercase tracking-[0.3em] text-dish">Contact</p>
-              <h2 className="mt-4 font-serif text-3xl text-forest sm:text-4xl">Contact With Us</h2>
-              <p className="mt-4 text-dim">
-                Share your enquiry and our team will get back to you.
-              </p>
-            </div>
-            <form className="mt-12 space-y-8">
-              <div className="grid gap-8 sm:grid-cols-2">
-                <div>
-                  <label className="block text-sm font-medium text-forest">Full Name</label>
-                  <input
-                    type="text"
-                    className="mt-2 w-full border-b border-gold/40 bg-transparent px-0 py-2 text-ink focus:border-gold focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-forest">Email Address</label>
-                  <input
-                    type="email"
-                    className="mt-2 w-full border-b border-gold/40 bg-transparent px-0 py-2 text-ink focus:border-gold focus:outline-none"
+        {/* Location & Map + Contact Form */}
+        <section className="bg-mist py-24">
+          <div className="mx-auto max-w-7xl px-5">
+            <div className="grid gap-16 lg:grid-cols-5 lg:items-start">
+              {/* Location (left) */}
+              <div className="col-span-3">
+                <p className="text-sm uppercase tracking-[0.3em] text-dish">Location</p>
+                <h2 className="mt-4 font-serif text-3xl text-forest sm:text-4xl">Find Us</h2>
+                <p className="mt-4 max-w-md text-dim">
+                  Visit our campus to experience the care, environment, and community that define DISHARI Trust.
+                </p>
+                <div className="mt-8 overflow-hidden rounded-xl border border-gold/20 ">
+                  <iframe
+                    title="DISHARI Trust location"
+                    src="https://www.google.com/maps?q=Dhaka,Bangladesh&output=embed"
+                    className="h-[450px] w-full border-0"
+                    loading="lazy"
                   />
                 </div>
               </div>
-              <div>
-                <label className="block text-sm font-medium text-forest">Subject</label>
-                <input
-                  type="text"
-                  className="mt-2 w-full border-b border-gold/40 bg-transparent px-0 py-2 text-ink focus:border-gold focus:outline-none"
-                />
+
+              {/* Contact Form (right) */}
+              <div className="col-span-2">
+                <p className="text-sm uppercase tracking-[0.3em] text-dish">Enquiry</p>
+                <h2 className="mt-4 font-serif text-3xl text-forest sm:text-4xl">Send a Message</h2>
+                <p className="mt-4 text-dim">
+                  Share your enquiry and our team will get back to you.
+                </p>
+                <form className="mt-8 space-y-6">
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <div>
+                      <label className="block text-sm font-medium text-forest">Full Name</label>
+                      <input
+                        type="text"
+                        className="mt-2 w-full border-b border-gold/40 bg-transparent px-0 py-2 text-ink focus:border-gold focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-forest">Email Address</label>
+                      <input
+                        type="email"
+                        className="mt-2 w-full border-b border-gold/40 bg-transparent px-0 py-2 text-ink focus:border-gold focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-forest">Subject</label>
+                    <input
+                      type="text"
+                      className="mt-2 w-full border-b border-gold/40 bg-transparent px-0 py-2 text-ink focus:border-gold focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-forest">Message</label>
+                    <textarea
+                      rows={5}
+                      className="mt-2 w-full border-b border-gold/40 bg-transparent px-0 py-2 text-ink focus:border-gold focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <button
+                      type="submit"
+                      className="w-full rounded-full border border-forest bg-forest px-8 py-3 text-sm font-medium uppercase tracking-widest text-ivory transition-colors hover:bg-dish cursor-pointer"
+                    >
+                      Send Enquiry
+                    </button>
+                  </div>
+                </form>
               </div>
-              <div>
-                <label className="block text-sm font-medium text-forest">Message</label>
-                <textarea
-                  rows={5}
-                  className="mt-2 w-full border-b border-gold/40 bg-transparent px-0 py-2 text-ink focus:border-gold focus:outline-none"
-                />
-              </div>
-              <div className="text-center">
-                <button
-                  type="submit"
-                  className="rounded-full cursor-pointer border border-forest bg-forest px-8 py-3 text-sm font-medium uppercase tracking-widest text-ivory transition-colors hover:bg-dish"
-                >
-                  Send Enquiry
-                </button>
-              </div>
-            </form>
+            </div>
           </div>
         </section>
 

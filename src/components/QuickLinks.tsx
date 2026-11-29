@@ -55,7 +55,7 @@ export default function QuickLinks() {
       <div className="mx-auto max-w-7xl px-5">
         <div className="max-w-2xl">
           <span className="block h-1 w-12 rounded-full bg-gold" aria-hidden="true" />
-          <h2 id="quick-links-title" className="mt-4 text-3xl font-bold leading-snug text-forest sm:text-4xl">
+          <h2 id="quick-links-title" className="mt-4 text-3xl font-medium leading-snug text-forest sm:text-4xl">
             এক নজরে দেখে নিন
           </h2>
           <p className="mt-3 text-base leading-relaxed text-dim sm:text-lg">
@@ -73,9 +73,9 @@ export default function QuickLinks() {
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-mist text-dish ring-1 ring-inset ring-gold/25 transition-colors duration-300 group-hover:bg-forest group-hover:text-champ motion-reduce:transition-none">
                   {link.icon}
                 </span>
-                <h3 className="mt-5 text-xl font-bold text-forest">{link.title}</h3>
+                <h3 className="mt-5 text-xl font-medium text-forest">{link.title}</h3>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-dim">{link.description}</p>
-                <span className="mt-auto flex items-center gap-2 pt-6 text-sm font-semibold text-dish">
+                <span className="mt-auto flex items-center gap-2 pt-6 text-sm font-medium text-dish">
                   {link.linkLabel}
                   <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 12 H19" />

@@ -6,7 +6,7 @@ export default function NoticeMarquee() {
 
   return (
     <aside aria-label="নোটিশ" className="flex h-12 items-stretch overflow-hidden bg-dish text-white sm:h-14">
-      <span className="relative z-10 flex shrink-0 items-center bg-forest px-5 text-xs font-bold uppercase tracking-[0.2em] sm:px-8 sm:text-sm">
+      <span className="relative z-10 flex shrink-0 items-center bg-forest px-5 text-xs font-medium uppercase tracking-[0.2em] sm:px-8 sm:text-sm">
         NOTICE
       </span>
       <div className="relative flex flex-1 items-center overflow-hidden">

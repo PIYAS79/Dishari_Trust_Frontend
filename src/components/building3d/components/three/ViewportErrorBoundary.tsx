@@ -30,7 +30,7 @@ export class ViewportErrorBoundary extends Component<Props, State> {
           <button
             type="button"
             onClick={() => this.setState({ hasError: false })}
-            className="mt-4 px-4 py-2 text-xs font-semibold rounded-lg bg-[#e5b84b] text-[#0c2315] hover:bg-[#f0c65c] transition-colors cursor-pointer"
+            className="mt-4 px-4 py-2 text-xs font-medium rounded-lg bg-[#e5b84b] text-[#0c2315] hover:bg-[#f0c65c] transition-colors cursor-pointer"
           >
             Restore Viewport
           </button>

@@ -47,14 +47,14 @@ export function FloorStackSelector({
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span
-                  className={`font-mono tabular-nums text-xs font-bold w-5 text-center shrink-0 ${
+                  className={`font-mono tabular-nums text-xs font-medium w-5 text-center shrink-0 ${
                     isSelected ? 'text-[#0b2315]' : 'text-[#e5b84b]'
                   }`}
                 >
                   {floor.shortLabel}
                 </span>
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold truncate">{floor.name}</div>
+                  <div className="text-xs font-medium truncate">{floor.name}</div>
                   <div
                     className={`text-[11px] truncate ${
                       isSelected ? 'text-[#1c3a27]' : 'text-[#b7c9bd]'

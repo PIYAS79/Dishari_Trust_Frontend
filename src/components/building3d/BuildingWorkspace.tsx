@@ -185,7 +185,7 @@ export default function BuildingWorkspace() {
           <button
             type="button"
             onClick={handleResetAllViews}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#dfb248] text-[#0b2214] hover:bg-[#eec55c] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#dfb248] text-[#0b2214] hover:bg-[#eec55c] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset Views</span>
@@ -214,7 +214,7 @@ export default function BuildingWorkspace() {
                 <div className="text-[11px] text-[#e5b84b] font-mono tabular-nums">
                   G+6 Exterior Overview · Click a floor
                 </div>
-                <div className="text-xs font-semibold text-[#f7f2e7]">
+                <div className="text-xs font-medium text-[#f7f2e7]">
                   Selected: {selectedFloor.name}
                 </div>
               </div>
@@ -277,7 +277,7 @@ export default function BuildingWorkspace() {
                         onClick={() => handleSelectFloor(floor.id)}
                         aria-label={`Exterior floor marker ${floor.name}`}
                         style={{ position: 'absolute', left: 0, top: 0 }}
-                        className={`px-2 py-0.5 text-[11px] font-mono tabular-nums font-semibold rounded transition-colors cursor-pointer whitespace-nowrap border ${
+                        className={`px-2 py-0.5 text-[11px] font-mono tabular-nums font-medium rounded transition-colors cursor-pointer whitespace-nowrap border ${
                           isSelected
                             ? 'bg-[#e5b84b] text-[#0c2315] border-[#fff0bd] shadow-md'
                             : 'bg-[#0e2a1a]/92 text-[#efe9da] border-[#dfb248]/45 hover:border-[#e5b84b] hover:text-[#ffe18d]'
@@ -352,7 +352,7 @@ export default function BuildingWorkspace() {
                   {selectedFloor.name} ·{' '}
                   {selectedFloor.areaSft ?? 'Placeholder Envelope'}
                 </div>
-                <div className="text-xs font-semibold text-[#f7f2e7]">
+                <div className="text-xs font-medium text-[#f7f2e7]">
                   {selectedFloor.subtitle}
                 </div>
               </div>
@@ -363,7 +363,7 @@ export default function BuildingWorkspace() {
                   <div className="text-[10px] font-mono tabular-nums text-[#e5b84b] uppercase tracking-wider">
                     Structural Envelope Placeholder
                   </div>
-                  <div className="text-xs font-semibold mt-0.5">
+                  <div className="text-xs font-medium mt-0.5">
                     Interior floor plan not supplied
                   </div>
                   <div className="text-[11px] text-[#cbd7cf] mt-0.5">
@@ -433,7 +433,7 @@ export default function BuildingWorkspace() {
                             : 'bg-[#0e2a1a]/92 text-[#f4efe4] border-[#dfb248]/45 hover:border-[#e5b84b]'
                         }`}
                       >
-                        <span className="font-mono tabular-nums font-bold">
+                        <span className="font-mono tabular-nums font-medium">
                           {room.number}
                         </span>
                         <span className="max-w-[115px] truncate">

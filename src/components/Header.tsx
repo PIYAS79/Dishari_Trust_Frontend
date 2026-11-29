@@ -15,7 +15,7 @@ const NAV: [string, string, (string | [string, string])[]?][] = [
       ["Trustee Board", "/about/trustee-board"],
       ["Executive Committee", "/about/executive-committee"],
       ["Rules & Regulation", "/about/rules-regulation"],
-    ],
+      ["History", "/about/history"],    ],
   ],
   ["Services", "/services"],
   [

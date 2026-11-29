@@ -17,13 +17,13 @@ export default function TrusteeBoardPage() {
             <table className="w-full border-collapse">
   <thead>
     <tr className="bg-forest text-ivory">
-      <th className="w-20 px-4 py-3 text-left font-semibold">SL</th>
-      <th className="px-4 py-3 text-left font-semibold">Trustee Board</th>
-      <th className="px-4 py-3 text-left font-semibold">Appointment</th>
+      <th className="w-20 px-4 py-3 text-left font-medium">SL</th>
+      <th className="px-4 py-3 text-left font-medium">Trustee Board</th>
+      <th className="px-4 py-3 text-left font-medium">Appointment</th>
     </tr>
   </thead>
   <tbody className="divide-y divide-forest/15">
-    <tr className="font-semibold">
+    <tr className="font-medium">
       <td className="px-4 py-3">1.</td>
       <td className="px-4 py-3">Chief of Army Staff</td>
       <td className="px-4 py-3">Chairman</td>

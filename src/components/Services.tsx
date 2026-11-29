@@ -85,7 +85,7 @@ export default function Services() {
                 <p className="mt-2 text-sm leading-relaxed text-dim text-justify">{service.description}</p>
                 <Link
                   href={`/services#${service.key}`}
-                  className="mt-auto pt-4 text-sm font-semibold text-dish hover:underline"
+                  className="mt-auto pt-4 text-sm font-medium text-dish hover:underline"
                 >
                   Read More →
                 </Link>

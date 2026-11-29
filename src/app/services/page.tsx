@@ -62,8 +62,7 @@ export default function ServicesPage() {
           <div className="relative mx-auto flex h-full max-w-7xl items-center justify-center px-5 text-center">
             <div className="max-w-2xl text-ivory">
               <p className="text-sm uppercase tracking-widest text-white">Care & Development</p>
-              <h1 className="mt-4 font-serif text-4xl sm:text-5xl font-bold text-champ font-medium">Our Services</h1>
-              <p className="mt-6 text-lg text-mist/90">
+              <h1 className="mt-4 font-serif text-4xl sm:text-5xl font-medium text-champ">Our Services</h1>              <p className="mt-6 text-lg text-mist/90">
                 Comprehensive care, rehabilitation and skill development for adults with special needs.
               </p>
             </div>

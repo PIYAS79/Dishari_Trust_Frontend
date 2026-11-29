@@ -18,16 +18,16 @@ export default function ExecutiveCommitteePage() {
            <table className="w-full border-collapse">
   <thead>
     <tr className="bg-forest text-ivory">
-      <th className="w-20 px-4 py-3 text-left font-semibold">SL</th>
-      <th className="px-4 py-3 text-left font-semibold">Executive Committee</th>
-      <th className="px-4 py-3 text-left font-semibold">Appointment</th>
+      <th className="w-20 px-4 py-3 text-left font-medium">SL</th>
+      <th className="px-4 py-3 text-left font-medium">Executive Committee</th>
+      <th className="px-4 py-3 text-left font-medium">Appointment</th>
     </tr>
   </thead>
   <tbody className="divide-y divide-forest/15">
     <tr>
       <td className="px-4 py-3">1.</td>
       <td className="px-4 py-3">Dir, W&R Dte</td>
-      <td className="px-4 py-3 font-semibold">Chairman</td>
+      <td className="px-4 py-3 font-medium">Chairman</td>
     </tr>
     <tr>
       <td className="px-4 py-3">2.</td>
@@ -72,7 +72,7 @@ export default function ExecutiveCommitteePage() {
     <tr>
       <td className="px-4 py-3">10.</td>
       <td className="px-4 py-3">Dir, DISHARI Trust</td>
-      <td className="px-4 py-3 font-semibold">Member Secretary</td>
+      <td className="px-4 py-3 font-medium">Member Secretary</td>
     </tr>
   </tbody>
 </table>

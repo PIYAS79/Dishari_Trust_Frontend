@@ -29,8 +29,8 @@ export default function DownloadFormPage() {
             <table className="w-full border-collapse">
               <thead>
                 <tr className="bg-forest text-ivory">
-                  <th className="px-6 py-3 text-left font-semibold">Form Title</th>
-                  <th className="w-40 px-6 py-3 text-right font-semibold">Download</th>
+                  <th className="px-6 py-3 text-left font-medium">Form Title</th>
+                  <th className="w-40 px-6 py-3 text-right font-medium">Download</th>
                 </tr>
               </thead>
               <tbody>

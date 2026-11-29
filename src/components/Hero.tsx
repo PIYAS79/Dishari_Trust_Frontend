@@ -4,8 +4,8 @@ import Link from "next/link";
 
 export default function Hero() {
   const facts: [string, string][] = [
-    ["44", "Residents in the first phase"], 
-    ["G+13", "planned building, G+6"], 
+    ["44", "Residents in the first phase"],
+    ["G+13", "planned building, G+6"],
     ["Jan 27", "target for residential wing"]];
   return (
     <section
@@ -23,15 +23,19 @@ export default function Hero() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(to right, rgba(6,54,26,0.95) 0%, rgba(6,54,26,0.82) 30%, rgba(6,54,26,0.6) 50%, rgba(6,54,26,0.32) 62%, rgba(6,54,26,0.12) 70%, rgba(6,54,26,0) 75%)",
+            "linear-gradient(to right, rgba(6,54,26,0.99) 0%, rgba(6,54,26,0.85) 35%, rgba(6,54,26,0.60) 55%, rgba(6,54,26,0.45) 65%, rgba(6,54,26,0.25) 70%, rgba(6,54,26,0) 75%)"
         }}
+        // style={{
+        //   background:
+        //     "linear-gradient(135deg, rgba(6,54,26,0.99) 0%, rgba(6,54,26,0.96) 15%, rgba(6,54,26,0.88) 30%, rgba(6,54,26,0.75) 45%, rgba(6,54,26,0.58) 58%, rgba(6,54,26,0.38) 70%, rgba(6,54,26,0.20) 82%, rgba(6,54,26,0.08) 92%, rgba(6,54,26,0) 100%)"
+        // }}
         aria-hidden="true"
       />
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5">
         <div className="max-w-xl">
-          <p className="font-sans text-7xl font-bold leading-none text-gold sm:text-8xl drop-shadow-lg">দিশারী</p>
+          <p className="font-sans text-7xl font-medium leading-none text-gold sm:text-8xl drop-shadow-lg">দিশারী</p>
           <h1 className="mt-6 font-serif text-4xl leading-tight sm:text-5xl drop-shadow-md">Every journey needs a guiding light.</h1>
-          <p className="mt-5 text-lg text-mist drop-shadow-md">A place of care, dignity, rehabilitation and belonging for adults with special needs from Bangladesh Army families.</p>
+          <p className="mt-5 text-lg text-mist drop-shadow-md">DISHARI is not only about providing a Residence - it is about providing a Future.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="#care" className="rounded bg-gold px-6 py-3 font-medium text-forest hover:bg-champ">Explore our care</Link>
             <Link href="#admission" className="rounded border border-champ px-6 py-3 text-champ hover:bg-white/10">Residential admission</Link>
