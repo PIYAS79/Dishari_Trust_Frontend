@@ -36,8 +36,10 @@ type WorkspaceViewMode = 'split' | 'exterior' | 'interior';
 export default function BuildingWorkspace() {
   const [selectedFloorId, setSelectedFloorId] = useState<FloorId>('G');
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
-  const [viewMode, setViewMode] = useState<WorkspaceViewMode>('split');
+  const [viewMode, setViewMode] = useState<WorkspaceViewMode>('exterior');
   const [auditOpen, setAuditOpen] = useState(false);
+  // Dual-view (top bar + sidebar + floor plan) only activates after a floor is clicked
+  const [dualActive, setDualActive] = useState(false);
 
   // Exterior camera state
   const [extPreset, setExtPreset] = useState<CameraPresetKey>('corner');
@@ -91,6 +93,9 @@ export default function BuildingWorkspace() {
     setIntPreset('axonometric');
     setIntPose(getInteriorCameraPreset('axonometric'));
     setIntPoseVersion((v) => v + 1);
+    // Activate dual view (top bar + sidebar + floor plan) on first floor click
+    setDualActive(true);
+    setViewMode('split');
   };
 
   const handleExteriorPreset = (preset: CameraPresetKey) => {
@@ -129,7 +134,8 @@ export default function BuildingWorkspace() {
       data-selected-floor={selectedFloorId}
       data-view-mode={viewMode}
     >
-      {/* Top Bar Contract: 3 clean zones separated by gap-8 */}
+      {/* Top Bar Contract: 3 clean zones separated by gap-8 (only after a floor is clicked) */}
+      {dualActive && (
       <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-8 px-4 sm:px-6 py-1.5 sm:py-2 bg-[#091c11] border-b border-[#dfb248]/25 shrink-0">
 
         <nav
@@ -181,7 +187,18 @@ export default function BuildingWorkspace() {
           </button>
         </nav>
 
-        <div className="order-2 sm:order-3 flex items-center shrink-0">
+        <div className="order-2 sm:order-3 flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              setDualActive(false);
+              setViewMode('exterior');
+              setSelectedRoomId(null);
+            }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#dfb248] text-[#0b2214] hover:bg-[#eec55c] border border-[#dfb248]/35 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <span>Exterior Only</span>
+          </button>
           <button
             type="button"
             onClick={handleResetAllViews}
@@ -192,9 +209,10 @@ export default function BuildingWorkspace() {
           </button>
         </div>
       </div>
+      )}
 
       {/* Main Architectural Workspace */}
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[1fr_250px] gap-1.5 p-2">
+      <div className={`flex-1 min-h-0 grid gap-1.5 p-2 ${dualActive ? 'grid-cols-1 lg:grid-cols-[1fr_250px]' : 'grid-cols-1'}`}>
         {/* Center: Dual 3D Viewports */}
         <section
           aria-label="3D Architectural Viewports"
@@ -500,15 +518,17 @@ export default function BuildingWorkspace() {
           )}
         </section>
 
-        {/* Right Sidebar: Selected Floor Information & Room Directory */}
-        <aside className="bg-[#0e2b1a] border border-[#dfb248]/20 rounded-xl p-3 flex flex-col min-h-0 max-h-[420px] lg:max-h-none">
-          <FloorDetailsPanel
-            floor={selectedFloor}
-            selectedRoomId={selectedRoomId}
-            onSelectRoom={handleSelectRoom}
-            onOpenReferenceAudit={() => setAuditOpen(true)}
-          />
-        </aside>
+        {/* Right Sidebar: Selected Floor Information & Room Directory (only after activation) */}
+        {dualActive && (
+          <aside className="bg-[#0e2b1a] border border-[#dfb248]/20 rounded-xl p-3 flex flex-col min-h-0 max-h-[420px] lg:max-h-none">
+            <FloorDetailsPanel
+              floor={selectedFloor}
+              selectedRoomId={selectedRoomId}
+              onSelectRoom={handleSelectRoom}
+              onOpenReferenceAudit={() => setAuditOpen(true)}
+            />
+          </aside>
+        )}
       </div>
 
       <ReferenceAuditModal

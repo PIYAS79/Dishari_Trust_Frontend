@@ -38,32 +38,22 @@ export default function NoticesSection({ notices = [] }: { notices?: Notice[] })
 
   return (
     <section className="relative overflow-hidden py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5">
 
         {/* Section Heading */}
-        <div className="mb-10">
-          <span className="text-xs font-bold uppercase tracking-[0.25em] text-dish">
-            Notice Board
-          </span>
+        <div className="mt-4">
 
-          <h1 className="mt-4 font-serif text-3xl font-medium text-forest sm:text-4xl lg:text-5xl">
+          <h1 className="mt-10 font-serif text-3xl font-medium text-forest sm:text-4xl lg:text-5xl">
             Notices
           </h1>
 
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-dim sm:text-lg">
-            Stay informed with the latest announcements,
-            important updates, and official publications
-            from DISHARI Trust.
-          </p>
-
           {/* Decorative Line */}
-          <div className="mt-6 h-1 w-24 rounded-full bg-gold" />
         </div>
 
         {/* Notice Count & Filter */}
-        <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 
-          <p className="text-sm text-dim">
+          <p className="text-md text-dim mt-4 max-w-2xl">
             Showing{" "}
             <span className="font-bold text-forest">
               {filteredNotices.length}

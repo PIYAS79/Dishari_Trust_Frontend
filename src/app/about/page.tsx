@@ -16,7 +16,9 @@ import {
   Utensils,
   Smile,
   Clock,
+  HeartHandshake,
 } from "lucide-react";
+import VisionAndMission from "@/components/about/VisionAndMission";
 
 export const metadata = {
   title: "About - DISHARI Trust",
@@ -31,6 +33,7 @@ const services = [
   { icon: Utensils, title: "Daily Living & Independent Life Skills", desc: "Support for everyday routines and self-reliance." },
   { icon: Smile, title: "Recreational & Social Activities", desc: "Engagement, joy and community participation." },
   { icon: Clock, title: "Day Care & Community Support", desc: "Structured daytime care for eligible members." },
+  { icon: HeartHandshake, title: "Counseling & Emotional Well-being", desc: "Compassionate guidance and emotional care for confidence and stability." },
 ];
 
 export default function AboutPage() {
@@ -56,48 +59,8 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Our Story */}
-        <section className="bg-ivory py-24">
-          <div className="mx-auto max-w-4xl px-5 text-center">
-            <p className="text-sm font-medium uppercase tracking-widest text-dish">Our Story</p>
-            <h2 className="mt-3 font-serif text-3xl text-forest sm:text-4xl">Built on Care, Dignity and Belonging</h2>
-            <p className="mt-6 text-dim text-justify">
-              DISHARI Trust is a home built on care, dignity and belonging. We stand beside adults with special needs from Bangladesh Army families, offering a permanent residence where therapy, medical support and practical training come together under one roof.
-            </p>
-            <p className="mt-4 text-dim text-justify">
-              Our purpose is to provide long-term support beyond childhood, creating an inclusive environment where every individual is valued, supported and given the chance to thrive.
-            </p>
-          </div>
-        </section>
-
         {/* Vision, Mission, Philosophy */}
-        <section className="bg-mist py-24">
-          <div className="mx-auto max-w-7xl px-5">
-            <div className="grid gap-12 lg:grid-cols-3">
-              <div className="border-t-2 border-gold pt-6">
-                <Eye className="h-6 w-6 text-gold" />
-                <h3 className="mt-4 font-serif text-2xl text-forest">Our Vision</h3>
-                <p className="mt-3 text-dim text-justify">
-                  Building an inclusive society where every individual with special needs can live with dignity, security, independence and a sense of belonging.
-                </p>
-              </div>
-              <div className="border-t-2 border-gold pt-6">
-                <Target className="h-6 w-6 text-gold" />
-                <h3 className="mt-4 font-serif text-2xl text-forest">Our Mission</h3>
-                <p className="mt-3 text-dim text-justify">
-                  Providing comprehensive care, rehabilitation, therapeutic support, skill development and opportunities for meaningful participation in everyday life.
-                </p>
-              </div>
-              <div className="border-t-2 border-gold pt-6">
-                <Heart className="h-6 w-6 text-gold" />
-                <h3 className="mt-4 font-serif text-2xl text-forest">Our Philosophy</h3>
-                <p className="mt-3 text-dim text-justify">
-                  We believe that every individual deserves respect, opportunities and the freedom to develop their abilities. Support should not create dependency; it should empower individuals to live as independently and meaningfully as possible.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+        <VisionAndMission />
 
         {/* Services & Support Framework */}
         <section className="bg-ivory py-24">
@@ -106,14 +69,19 @@ export default function AboutPage() {
               <p className="text-sm font-medium uppercase tracking-widest text-dish">Our Support System</p>
               <h2 className="mt-3 font-serif text-3xl text-forest sm:text-4xl">Services & Support Framework</h2>
             </div>
-            <div className="mt-12 divide-y divide-gold/20 border-y border-gold/2 ">
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {services.map((s) => {
                 const Icon = s.icon;
                 return (
-                  <div key={s.title} className="grid gap-4 py-6 sm:grid-cols-[auto_1fr_2fr] sm:items-center">
-                    <Icon className="h-6 w-6 text-gold" />
-                    <h3 className="font-serif text-xl text-forest">{s.title}</h3>
-                    <p className="text-sm text-dim ml-auto">{s.desc}</p>
+                  <div
+                    key={s.title}
+                    className="rounded-2xl border border-forest/10 bg-white p-5 transition-shadow duration-200 hover:shadow-md"
+                  >
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-mist text-dish">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="mt-4 font-serif text-lg text-forest">{s.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-dim text-justify">{s.desc}</p>
                   </div>
                 );
               })}
